@@ -2,12 +2,8 @@ name: Build Android APK
 on:
   workflow_dispatch:
   push:
-    branches: [main]
-    paths:
-      - 'public/**'
-      - 'package.json'
-      - 'capacitor.config.json'
-      - '.github/workflows/android.yml'
+    branches:
+      - main
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -22,6 +18,10 @@ jobs:
           java-version: 21
       - uses: android-actions/setup-android@v3
       - run: npm install
+      - name: Configure API endpoint for APK
+        env:
+          API_BASE: ${{ vars.VITE_API_BASE }}
+        run: sed -i "s|__API_BASE__|$API_BASE|g" public/app.js
       - run: npx cap add android
       - run: npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
