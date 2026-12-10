@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d0b"><meta name="description" content="تحلیل و پیش‌بینی مسابقات فوتبال">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/styles.css">
+<title>ARSHIA SPORT</title>
+</head>
+<body>
+<header class="top"><div class="brand"><div class="logo">AS</div><div><b>ARSHIA <em>SPORT</em></b><small>مرکز تحلیل فوتبال</small></div></div><div class="live"><i></i> داده مسابقات</div></header>
+<main>
+<section class="hero"><div class="eyebrow">FOOTBALL INTELLIGENCE</div><h1>هوشمندانه‌تر<br><span>فوتبال را پیش‌بینی کن.</span></h1><p>مسابقات روز، آمار و تحلیل احتمال نتیجه در یک نگاه.</p>
+<div class="toolbar"><input id="date" type="date"><input id="search" placeholder="جست‌وجوی تیم یا لیگ..."><button id="refresh">به‌روزرسانی</button></div>
+<div class="filters"><button class="filter active" data-filter="all">همه</button><button class="filter" data-filter="live">زنده</button><button class="filter" data-filter="NS">پیش‌رو</button><button class="filter" data-filter="FT">پایان‌یافته</button></div>
+</section>
+<div class="section-head"><div><small>FIXTURES</small><h2>مسابقات فوتبال</h2></div><span id="count">در حال بارگذاری...</span></div>
+<div id="notice" class="notice">در حال دریافت مسابقات...</div><div id="matches" class="matches"></div>
+</main>
+<div id="modal" class="modal hidden"><div class="dialog"><button id="close" class="close">×</button><div id="detail"></div></div></div>
+<footer>ARSHIA SPORT <span>تحلیل آماری؛ نه تضمین نتیجه</span></footer>
+<script type="module" src="/app.js"></script>
+</body></html>
