@@ -1,0 +1,8 @@
+{
+  "appId": "com.arshia.sport",
+  "appName": "ARSHIA SPORT",
+  "webDir": "public",
+  "server": {
+    "androidScheme": "https"
+  }
+}
