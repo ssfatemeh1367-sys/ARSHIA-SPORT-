@@ -4,28 +4,59 @@ on:
   push:
     branches:
       - main
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 20
-      - uses: actions/setup-java@v4
+          cache: npm
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
-      - uses: android-actions/setup-android@v3
-      - run: npm install
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+          accept-android-sdk-licenses: true
+
+      - name: Install Node dependencies
+        run: npm install
+
       - name: Configure API endpoint for APK
         env:
           API_BASE: ${{ vars.VITE_API_BASE }}
-        run: sed -i "s|__API_BASE__|$API_BASE|g" public/app.js
-      - run: npx cap add android
-      - run: npx cap sync android
-      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
-      - uses: actions/upload-artifact@v4
+        run: |
+          if [ -n "$API_BASE" ]; then
+            sed -i "s|__API_BASE__|$API_BASE|g" public/app.js
+          else
+            echo "VITE_API_BASE is not configured; APK will use the app's default API behavior."
+          fi
+
+      - name: Add Android platform
+        run: npx cap add android
+
+      - name: Sync Capacitor
+        run: npx cap sync android
+
+      - name: Build debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
         with:
           name: ARSHIA-SPORT-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
