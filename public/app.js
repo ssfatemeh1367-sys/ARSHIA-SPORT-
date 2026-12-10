@@ -1,4 +1,6 @@
-const API_BASE = "__API_BASE__";\nconst api = p => API_BASE + p;\nconst $=s=>document.querySelector(s), date=$("#date"), matches=$("#matches"), notice=$("#notice");
+const API_BASE = "__API_BASE__";
+const api = p => API_BASE + p;
+const $=s=>document.querySelector(s), date=$("#date"), matches=$("#matches"), notice=$("#notice");
 const today=new Date();date.value=[today.getFullYear(),String(today.getMonth()+1).padStart(2,"0"),String(today.getDate()).padStart(2,"0")].join("-");
 let all=[],filter="all",demo=false;
 const samples=[
@@ -11,4 +13,5 @@ function render(){const q=$("#search").value.trim().toLowerCase();const rows=all
 async function detail(x){const h=x.teams?.home?.name,a=x.teams?.away?.name,id=x.fixture?.id;$("#modal").classList.remove("hidden");$("#detail").innerHTML=`<small style="color:var(--green)">تحلیل مسابقه</small><h2>${esc(h)} — ${esc(a)}</h2><p style="color:var(--muted)">${esc(x.league?.name)} • ${demo?"اطلاعات نمایشی":"داده سرویس"}</p><p>برای تحلیل دقیق احتمال برد، فرم اخیر، مصدومان و آمار رودررو، داده معتبر تیم‌ها و پیش‌بینی provider لازم است.</p><div id="prediction">در حال دریافت پیش‌بینی...</div>`;
 if(!demo&&id){try{const r=await fetch(api("/api/predictions/"+id)),p=await r.json();if(p?.predictions){const w=p.predictions.percent||{};$("#prediction").innerHTML=`<div class="prob"><div>برد میزبان<b>${esc(w.home||"—")}</b></div><div>مساوی<b>${esc(w.draw||"—")}</b></div><div>برد مهمان<b>${esc(w.away||"—")}</b></div></div><p>${esc(p.predictions.advice||"پیش‌بینی ارائه‌شده توسط سرویس")}</p>`;}else $("#prediction").textContent=p.error||"پیش‌بینی برای این مسابقه موجود نیست.";}catch{$("#prediction").textContent="دریافت تحلیل با خطا روبه‌رو شد.";}}else $("#prediction").textContent="این مسابقه نمونه است و هیچ پیش‌بینی واقعی برای آن تولید نشده است.";}
 $("#refresh").onclick=load;date.onchange=load;$("#search").oninput=render;document.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{document.querySelector(".filter.active").classList.remove("active");b.classList.add("active");filter=b.dataset.filter;render();});$("#close").onclick=()=>$("#modal").classList.add("hidden");$("#modal").onclick=e=>{if(e.target.id==="modal")$("#modal").classList.add("hidden")};load();
-\nif ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("/sw.js").catch(()=>{});\n
+
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("/sw.js").catch(()=>{});
