@@ -39,5 +39,5 @@ app.get("/api/predictions/:id", async (req, res) => {
     res.json(data.response?.[0] || null);
   } catch (e) { res.status(502).json({ error: e.message }); }
 });
-app.get("*", (_req, res) => res.sendFile(path.join(__dirname, "public", "index.html")));
+app.use((req, res, next) => { if (req.method === "GET" && !req.path.startsWith("/api/")) return res.sendFile(path.join(__dirname, "public", "index.html")); next(); });
 app.listen(PORT, () => console.log("ARSHIA SPORT listening on " + PORT));
